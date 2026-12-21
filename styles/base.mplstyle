@@ -21,9 +21,10 @@ ytick.major.width : 0.8
 # Lines, markers, and legend
 lines.linewidth : 1.3
 lines.markersize : 5
+patch.linewidth : 0.5
 legend.frameon : True
 legend.fancybox : False
-legend.edgecolor : 0.8
+legend.edgecolor : black
 legend.framealpha : 0.9
 
 # Subtle grid
