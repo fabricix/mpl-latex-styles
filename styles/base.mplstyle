@@ -33,8 +33,8 @@ grid.linestyle : --
 grid.linewidth : 0.5
 grid.alpha : 0.6
 
-# Colorblind-friendly muted palette (IMPORTANT: omit '#' before hex values)
-axes.prop_cycle : cycler('color', ['004488', 'BB5566', 'DDAA33', '009988'])
+# Colorblind-friendly extended palette (10 curves; IMPORTANT: omit '#' before hex values)
+axes.prop_cycle : cycler('color', ['004488', 'BB5566', 'DDAA33', '009988', 'EE7733', '33BBEE', 'AA3377', '228833', '774422', '555555'])
 
 # Export settings
 figure.dpi : 150
