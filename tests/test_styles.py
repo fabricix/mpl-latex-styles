@@ -1,16 +1,20 @@
 import math
+import sys
 from pathlib import Path
 
-from cycler import cycler
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from src.plot_utils import palette_rc  # noqa: E402
+
 OUT = Path(__file__).resolve().parent / "output"
 OUT.mkdir(exist_ok=True)
 
-# Optional global palette override applied to all styles (set to None to keep base.mplstyle colors)
-PALETTE = None  # e.g. ["#1B9E77", "#D95F02", "#7570B3", "#E7298A"]
-PALETTE_RC = [{"axes.prop_cycle": cycler(color=PALETTE)}] if PALETTE else []
+# One-word global palette override applied to all styles:
+# "default" (10), "bright" (7), "vibrant" (7), "muted" (9), "tab20" (20), "grayscale" (4), or None
+PALETTE = "default"
+PALETTE_RC = [palette_rc(PALETTE)] if PALETTE else []
 
 x = [i * 2 * math.pi / 200 for i in range(201)]
 
