@@ -1,4 +1,4 @@
-"""Utilidades para gestionar y componer estilos de Matplotlib."""
+"""Utilities for managing and composing Matplotlib stylesheets."""
 
 from __future__ import annotations
 
@@ -18,10 +18,10 @@ def resolve_styles(
     usetex: bool = False,
     extra: Sequence[str | Path] = (),
 ) -> list[Path]:
-    """Devuelve la lista ordenada de archivos ``.mplstyle`` a componer."""
+    """Return the ordered list of ``.mplstyle`` files to compose."""
     if target not in TARGETS:
         valid = ", ".join(TARGETS)
-        raise ValueError(f"Estilo '{target}' no válido. Opciones: {valid}.")
+        raise ValueError(f"Invalid style target '{target}'. Options: {valid}.")
 
     paths = [
         STYLES_DIR / "base.mplstyle",
@@ -38,7 +38,7 @@ def resolve_styles(
 
     missing = [str(p) for p in paths if not p.is_file()]
     if missing:
-        raise FileNotFoundError(f"No se encontraron los estilos: {', '.join(missing)}")
+        raise FileNotFoundError(f"Style files not found: {', '.join(missing)}")
 
     return paths
 
@@ -49,7 +49,7 @@ def apply_style(
     usetex: bool = False,
     extra: Sequence[str | Path] = (),
 ) -> None:
-    """Aplica de forma global los estilos compuestos para el destino indicado."""
+    """Globally apply the composed styles for the given target."""
     plt.style.use(resolve_styles(target, usetex=usetex, extra=extra))
 
 
@@ -59,7 +59,7 @@ def style_context(
     usetex: bool = False,
     extra: Sequence[str | Path] = (),
 ):
-    """Context manager que aplica el estilo solo dentro del bloque ``with``."""
+    """Context manager applying the style only inside the ``with`` block."""
     return plt.style.context(resolve_styles(target, usetex=usetex, extra=extra))
 
 
@@ -72,10 +72,10 @@ def create_figure(
     ncols: int = 1,
     **subplots_kwargs,
 ) -> tuple[Figure, object]:
-    """Crea ``(fig, ax)`` bajo el estilo elegido.
+    """Create ``(fig, ax)`` using the chosen style.
 
-    Para que etiquetas, leyendas y ``savefig`` también hereden el estilo,
-    llama ``apply_style(...)`` o envuelve todo el bloque con ``style_context(...)``.
+    To make labels, legends, and ``savefig`` inherit the style as well,
+    call ``apply_style(...)`` or wrap the full block in ``style_context(...)``.
     """
     with style_context(target, usetex=usetex, extra=extra):
         return plt.subplots(nrows=nrows, ncols=ncols, **subplots_kwargs)
@@ -88,7 +88,7 @@ def save_figure(
     formats: Iterable[str] = ("pdf", "png"),
     **savefig_kwargs,
 ) -> list[Path]:
-    """Guarda ``fig`` en los formatos indicados y devuelve las rutas generadas."""
+    """Save ``fig`` in the requested formats and return the generated paths."""
     base = Path(output_path)
     base.parent.mkdir(parents=True, exist_ok=True)
     saved: list[Path] = []

@@ -1,4 +1,4 @@
-# Renderizado real con LaTeX (requiere distribución TeX instalada)
+# Real LaTeX rendering (requires a TeX distribution installed)
 text.usetex : True
 font.family : serif
 font.serif : Computer Modern Roman

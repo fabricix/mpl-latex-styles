@@ -1,7 +1,7 @@
-# Tamaños compactos para columna de paper
+# Compact sizes for single-column paper figures
 figure.figsize : 3.5, 2.3
 
-# Tipografía
+# Typography
 font.size : 9
 axes.titlesize : 10
 axes.labelsize : 9
@@ -9,7 +9,7 @@ xtick.labelsize : 8
 ytick.labelsize : 8
 legend.fontsize : 8
 
-# Ejes, ticks y trazos acordes al tamaño de columna
+# Axes, ticks, and strokes scaled for column width
 axes.linewidth : 0.7
 xtick.major.size : 3.5
 ytick.major.size : 3.5
