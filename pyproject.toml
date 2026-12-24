@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mpl-latex-styles"
+version = "0.1.0"
+description = "Matplotlib stylesheets and utilities for publication-ready papers and presentations."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [
+    { name = "Fabricio Fernández" },
+]
+dependencies = [
+    "matplotlib>=3.7",
+    "cycler>=0.11",
+]
+
+[project.urls]
+Homepage = "https://github.com/fabricix/mpl-latex-styles"
+Repository = "https://github.com/fabricix/mpl-latex-styles"
+
+[tool.setuptools.packages.find]
+include = ["mpl_latex_styles*"]
+
+[tool.setuptools.package-data]
+mpl_latex_styles = ["*.mplstyle"]

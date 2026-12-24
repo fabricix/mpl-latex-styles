@@ -10,8 +10,9 @@ import matplotlib.pyplot as plt
 from cycler import cycler
 from matplotlib.figure import Figure
 
-STYLES_DIR = Path(__file__).resolve().parent.parent / "styles"
-TARGETS = ("paper", "slides")
+STYLES_DIR = Path(__file__).resolve().parent
+TARGETS = ("base", "paper", "slides", "latex_paper")
+_STANDALONE_TARGETS = frozenset({"base", "latex_paper"})
 
 PALETTES: dict[str, list[str]] = {
     "default": [
@@ -78,10 +79,14 @@ def resolve_styles(
         valid = ", ".join(TARGETS)
         raise ValueError(f"Invalid style target '{target}'. Options: {valid}.")
 
-    paths = [
-        STYLES_DIR / "base.mplstyle",
-        STYLES_DIR / f"{target}.mplstyle",
-    ]
+    if target in _STANDALONE_TARGETS:
+        paths = [STYLES_DIR / f"{target}.mplstyle"]
+    else:
+        paths = [
+            STYLES_DIR / "base.mplstyle",
+            STYLES_DIR / f"{target}.mplstyle",
+        ]
+
     if usetex:
         paths.append(STYLES_DIR / "latex_usetex.mplstyle")
 
