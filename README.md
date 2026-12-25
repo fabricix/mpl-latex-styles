@@ -86,6 +86,28 @@ plt.style.use([
 ])
 ```
 
+### Safe Optional Import & Additional Parameters
+
+When sharing scripts across environments where `mpl-latex-styles` may not be installed, wrap the single-line call in `try` / `except ImportError` so the script gracefully falls back to Matplotlib's default style:
+
+```python
+import matplotlib.pyplot as plt
+
+try: from mpl_latex_styles import apply_style; apply_style("paper")
+except ImportError: pass
+
+# Additional Matplotlib overrides go right after apply_style(...)
+plt.rcParams["lines.markerfacecolor"] = "none"
+```
+
+Observations:
+
+- **Order matters:** Always set custom `plt.rcParams[...]` values **after** `apply_style(...)`; setting them before means `apply_style(...)` will overwrite any parameter defined by the `.mplstyle` files.
+- **Hollow markers example:** `plt.rcParams["lines.markerfacecolor"] = "none"` makes plot markers unfilled/hollow while preserving the edge and line colors from the active palette.
+- **Works even without the package:** Because `plt.rcParams` belongs to Matplotlib itself, your extra parameter tweaks still take effect when the `except ImportError: pass` fallback runs.
+- **Global vs. scoped overrides:** `plt.rcParams[...]` applies to all subsequent figures in the process. For a single-figure tweak, use `with plt.rc_context({"lines.markerfacecolor": "none"}):` (nested *inside* `style_context(...)` if you use one) or pass keyword arguments directly (e.g., `ax.plot(..., markerfacecolor="none")`).
+- **Avoid swallowing unrelated errors:** Only `ImportError` is caught, so invalid target/palette names or missing style files still raise loudly when the package is installed.
+
 ## Scoped Context & Figure Helpers
 
 ```python
